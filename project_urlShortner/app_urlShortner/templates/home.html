@@ -1,0 +1,40 @@
+
+ {% load static %}       <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>home</title>
+            <link rel="stylesheet" href="../static/css/home.css">
+        </head>
+        <body>
+            
+            <div class="intro">
+                <div class="introtext"><h1>LinkSnap</h1><h2>Shorten, share, and track your links instantly</h2><p>LinkSnap turns long, messy URLs into short, memorable links you can share anywhere.
+                     Monitor clicks, set expirations, and manage your links with ease.</p>
+                     <form method="post">
+                        {% csrf_token %}
+                        <input type="url" name="long_url" placeholder="Enter your long URL" required>
+                        <button type="submit">Convert</button>
+                    </form>
+
+                    {% if short_code %}
+                    <div class="result">
+                        <p><strong>Short URL:</strong> 
+                            <a href="/{{ short_code }}" target="_blank">
+                                {{ request.get_host }}/{{ short_code }}
+                            </a>
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+                <!-- <div class="introimg">
+                    <img src="{% static '../static/img/introimg.jpg' %}" alt="image" width="460px" height="380px">
+                </div> -->
+            </div>
+            <!-- {% if short_code %}
+            <p>Short URL: <a href="/{{ short_code }}">{{ request.get_host }}/{{ short_code }}</a></p>
+            {% endif %} -->
+            
+        </body>
+        </html>
